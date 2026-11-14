@@ -1,0 +1,242 @@
+{
+ "summary": {
+  "n": 25,
+  "context_recall": 0.96
+ },
+ "results": [
+  {
+   "q": "Who was Anakin Skywalker's Jedi Master?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Jedi Master"
+   ],
+   "seconds": 8.8
+  },
+  {
+   "q": "On which planet was Luke Skywalker raised?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Luke Skywalker"
+   ],
+   "seconds": 5.2
+  },
+  {
+   "q": "In which year did the Battle of Yavin take place?",
+   "type": "date",
+   "context_ok": false,
+   "entities": [
+    "Battle of Yavin"
+   ],
+   "seconds": 5.7
+  },
+  {
+   "q": "Which species is Grand Admiral Thrawn?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Mitth'raw'nuruodo"
+   ],
+   "seconds": 4.6
+  },
+  {
+   "q": "Who killed Count Dooku?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Dooku"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "q": "Who is Luke Skywalker's father?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Luke Skywalker"
+   ],
+   "seconds": 5.3
+  },
+  {
+   "q": "In Legends, who did Luke Skywalker marry?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Luke Skywalker",
+    "Star Wars Legends"
+   ],
+   "seconds": 5.3
+  },
+  {
+   "q": "What is the name of the foundling protected by Din Djarin?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Din Djarin"
+   ],
+   "seconds": 5.6
+  },
+  {
+   "q": "In which galactic region is Coruscant located?",
+   "type": "place",
+   "context_ok": true,
+   "entities": [
+    "Coruscant"
+   ],
+   "seconds": 5.1
+  },
+  {
+   "q": "What are the grid coordinates of Tatooine?",
+   "type": "place",
+   "context_ok": true,
+   "entities": [
+    "Tatooine"
+   ],
+   "seconds": 5.4
+  },
+  {
+   "q": "Who was the Supreme Leader of the First Order before Kylo Ren?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Supreme Leader",
+    "First Order",
+    "Ben Solo"
+   ],
+   "seconds": 4.9
+  },
+  {
+   "q": "When was Anakin Skywalker born?",
+   "type": "date",
+   "context_ok": true,
+   "entities": [
+    "Anakin Skywalker"
+   ],
+   "seconds": 4.5
+  },
+  {
+   "q": "When did Padmé Amidala die?",
+   "type": "date",
+   "context_ok": true,
+   "entities": [
+    "Padmé Amidala Naberrie"
+   ],
+   "seconds": 4.5
+  },
+  {
+   "q": "Who created the clone army of the Republic?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Grand Army of the Republic"
+   ],
+   "seconds": 5.1
+  },
+  {
+   "q": "Who was Ahsoka Tano's master?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Ahsoka Tano"
+   ],
+   "seconds": 6.0
+  },
+  {
+   "q": "Which planet was destroyed by the Death Star in A New Hope?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Death Star"
+   ],
+   "seconds": 7.4
+  },
+  {
+   "q": "Who led the Rebel attack on the first Death Star as commander on the ground at Yavin 4?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "DS-1 Orbital Battle Station",
+    "Yavin 4",
+    "Alliance to Restore the Republic"
+   ],
+   "seconds": 6.2
+  },
+  {
+   "q": "What is the homeworld of Chewbacca?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "Chewbacca"
+   ],
+   "seconds": 4.8
+  },
+  {
+   "q": "Where did the Battle of Endor take place?",
+   "type": "place",
+   "context_ok": true,
+   "entities": [
+    "Battle of Endor"
+   ],
+   "seconds": 4.4
+  },
+  {
+   "q": "Who was Darth Sidious's apprentice before Count Dooku?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Dooku",
+    "Darth"
+   ],
+   "seconds": 5.5
+  },
+  {
+   "q": "In Legends, which Sith Lord created the Rule of Two?",
+   "type": "fact",
+   "context_ok": true,
+   "entities": [
+    "The Rule of Two",
+    "Sith Lord",
+    "Star Wars Legends"
+   ],
+   "seconds": 5.6
+  },
+  {
+   "q": "In Legends, who was Jacen Solo's twin sister?",
+   "type": "relation",
+   "context_ok": true,
+   "entities": [
+    "Star Wars Legends"
+   ],
+   "seconds": 5.2
+  },
+  {
+   "q": "Which sector is Tatooine in?",
+   "type": "place",
+   "context_ok": true,
+   "entities": [
+    "Tatooine"
+   ],
+   "seconds": 4.8
+  },
+  {
+   "q": "What is the Kessel Run?",
+   "type": "open",
+   "context_ok": true,
+   "entities": [
+    "Kessel Run"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "q": "Why did Anakin Skywalker turn to the dark side?",
+   "type": "open",
+   "context_ok": true,
+   "entities": [
+    "Anakin Skywalker",
+    "Dark side of the Force"
+   ],
+   "seconds": 4.6
+  }
+ ]
+}

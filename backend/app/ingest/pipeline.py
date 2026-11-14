@@ -288,6 +288,15 @@ def pass2(con: sqlite3.Connection, stats: Counter) -> None:
         events.append((kind, title, text, year, year, "exact", cont, article_id, None,
                        "year_page", src, json.dumps(links, ensure_ascii=False)))
 
+    # Fait définitionnel : la bataille de Yavin EST l'an 0 du calendrier BBY/ABY.
+    # L'infobox Canon ne porte pas de date (c'est l'origine du calendrier), donc on l'ajoute.
+    for title in ("Battle of Yavin", "Battle of Yavin/Legends"):
+        r = con.execute("SELECT id, name, continuity FROM articles WHERE title=?", (title,)).fetchone()
+        if r and ("battle", r["id"]) not in seen:
+            seen.add(("battle", r["id"]))
+            events.append(("battle", r["name"], "Destruction of the first Death Star; year 0 of the BBY/ABY calendar.",
+                           0.0, 0.0, "exact", r["continuity"], r["id"], None, "definition", r["id"], "[]"))
+
     # événements depuis les dates d'infobox (seulement si pas déjà datés par une page d'année)
     for row in con.execute(
         "SELECT id, name, continuity, category, type, attrs FROM articles WHERE category IN ('event','character')"

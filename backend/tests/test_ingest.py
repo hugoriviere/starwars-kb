@@ -55,3 +55,28 @@ def test_sections_and_bullets():
 def test_date_in_link_target():
     d = parse_date('By [[22 BBY/Legends|13:3:14]]<ref name="HNN" />')
     assert d.start == -22
+
+
+def test_find_infobox_skips_banners():
+    from app.ingest.pipeline import find_infobox
+
+    text = "{{Top|leg}}\n{{Youmay|x}}\n{{MultipleIssues|image}}\n{{Character\n|name=Mara Jade\n|birth=[[17 BBY/Legends|17 BBY]]\n}}\nMara..."
+    name, params = find_infobox(text)
+    assert name == "Character" and "birth" in params
+
+
+def test_chunk_sections_size():
+    from app.ingest.pipeline import PASSAGE_CHARS, chunk_sections
+
+    long_para = "Sentence number one is here. " * 200
+    chunks = chunk_sections([("Intro", "short para\n" + long_para)])
+    assert len(chunks) > 1
+    assert all(len(t) <= PASSAGE_CHARS * 1.2 for _, t in chunks)
+
+
+def test_date_number_not_split():
+    d = parse_date("Sometime between 1032 BBY and 22 BBY")
+    assert (d.start, d.end) == (-1032, -22)
+    assert parse_date("[[1032 BBY]]").start == -1032
+    d = parse_date("Several hundred years before the crisis of 24 BBY–22 BBY")
+    assert d.precision == "before"

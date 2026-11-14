@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import sqlite3
 import time
+from functools import lru_cache
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
@@ -25,8 +26,10 @@ DOC_PREFIX = "search_document: "  # préfixes attendus par nomic-embed-text
 QUERY_PREFIX = "search_query: "
 
 
+@lru_cache(maxsize=1)
 def client() -> QdrantClient:
-    return QdrantClient(url=QDRANT_URL, timeout=30)
+    """Client partagé : sa création coûte ~2 s (vérification de version du serveur)."""
+    return QdrantClient(url=QDRANT_URL, timeout=30, check_compatibility=False)
 
 
 def ensure_collection(qc: QdrantClient, dim: int) -> None:

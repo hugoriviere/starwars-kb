@@ -22,6 +22,7 @@ class ChatResult:
     input_tokens: int = 0
     output_tokens: int = 0
     seconds: float = 0.0
+    prompt_seconds: float = 0.0  # temps de lecture du prompt (souvent le goulot sur CPU)
 
     @property
     def tokens_per_second(self) -> float:

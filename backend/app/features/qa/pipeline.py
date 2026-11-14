@@ -21,7 +21,9 @@ from app.llm.provider import LLMProvider
 from app.search.hybrid import STOPWORDS, search
 
 MAX_ENTITIES = 3
-MAX_PASSAGES = 6
+MAX_PASSAGES = 5
+PASSAGE_CHARS = 900   # le modèle local lit ~20-40 tokens/s sur CPU : un contexte court = une réponse rapide
+SUMMARY_CHARS = 450
 KEY_FIELDS = [
     "type", "homeworld", "birth", "death", "species", "gender", "affiliation", "masters", "apprentices",
     "parents", "children", "partners", "siblings", "region", "sector", "system", "coordinates", "capital",
@@ -92,7 +94,7 @@ def link_entities(con: sqlite3.Connection, question: str, continuity: str) -> li
 def entity_card(con: sqlite3.Connection, article_id: int) -> str:
     a = con.execute("SELECT name, type, continuity, summary, attrs FROM articles WHERE id=?", (article_id,)).fetchone()
     attrs = json.loads(a["attrs"] or "{}")
-    lines = [f"{a['name']} ({a['type'] or 'article'}, {a['continuity']})", a["summary"][:700]]
+    lines = [f"{a['name']} ({a['type'] or 'article'}, {a['continuity']})", a["summary"][:SUMMARY_CHARS]]
     for k in KEY_FIELDS:
         if k in attrs:
             lines.append(f"- {k}: {'; '.join(attrs[k][:6])[:220]}")
@@ -118,7 +120,7 @@ def prepare(con: sqlite3.Connection, question: str, continuity: str = "canon") -
     for h in search(con, question, continuity, k=MAX_PASSAGES):
         title = con.execute("SELECT title FROM articles WHERE id=?", (h.article_id,)).fetchone()[0]
         sources.append(Source(len(sources) + 1, "passage", h.article_id, h.title, h.section, wiki_url(title),
-                              h.text[:1500]))
+                              h.text[:PASSAGE_CHARS]))
     t2 = time.perf_counter()
     ctx = "\n\n".join(
         f"[{s.n}] {s.title}{' — ' + s.section if s.section and s.section != 'Introduction' else ''}"

@@ -31,7 +31,8 @@ class GalacticDate:
         return f"{prefix}{one(self.start)} – {one(self.end)}"
 
 
-NUM = r"(\d{1,3}(?:,\d{3})*(?:\.\d+)?)"
+# Le lookbehind empêche de commencer au milieu d'un nombre ('1032' lu '032').
+NUM = r"(?<![\d,.])(\d+(?:,\d{3})*(?:\.\d+)?)"
 ERA = r"(BBY|ABY|BrS|ARS)"
 YEAR_RE = re.compile(rf"{NUM}\s*{ERA}")
 RANGE_RE = re.compile(rf"{NUM}\s*(?:{ERA})?\s*(?:–|-|—|to|and)\s*{NUM}\s*{ERA}")
@@ -72,8 +73,14 @@ def _parse_text(text: str) -> GalacticDate | None:
         b = _value(b_num, b_era)
         if a is not None and b is not None:
             lo, hi = min(a, b), max(a, b)
-            approx = APPROX_RE.search(text[: m.start() + 1])
-            return GalacticDate(lo, hi, "approx" if approx else "range")
+            head = text[: m.start() + 1]
+            if APPROX_RE.search(head):
+                precision = "approx"
+            elif BEFORE_RE.search(head):  # « …before the crisis of 24–22 BBY »
+                precision = "before"
+            else:
+                precision = "range"
+            return GalacticDate(lo, hi, precision)
     m = YEAR_RE.search(text)
     if not m:
         return None

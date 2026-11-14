@@ -75,5 +75,19 @@ def main(model: str) -> None:
     print(f"Embeddings ({emb.model}) : dim={len(vecs[0])}, {len(batch) / dt:.1f} textes/s")
 
 
+def bench_prompt(model: str) -> None:
+    """Vitesse de LECTURE d'un long contexte (ce qui domine le temps de réponse en Q&A)."""
+    llm = OllamaLLM(model=model)
+    ctx = "\n".join(f"[{i}] The planet number {i} has a desert climate and two moons, ruled by clan {i * 7}." for i in range(120))
+    r = llm.chat([{"role": "user", "content": ctx + "\n\nWhich clan rules planet 42? Answer with the number only."}], max_tokens=10)
+    print(f"Lecture : {r.input_tokens} tokens en {r.prompt_seconds:.1f}s = {r.input_tokens / max(r.prompt_seconds, 1e-6):.0f} tokens/s"
+          f" | génération {r.tokens_per_second:.1f} tokens/s | réponse: {r.text.strip()!r}")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "gemma4:12b")
+    m = sys.argv[1] if len(sys.argv) > 1 else "gemma4:12b"
+    if "--prompt-only" in sys.argv:
+        bench_prompt(m)
+    else:
+        main(m)
+        bench_prompt(m)

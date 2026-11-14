@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:8000',
+      // 8010 : le port 8000 est occupé par Docker Desktop sur cette machine
+      '/api': 'http://localhost:8010',
     },
   },
 })

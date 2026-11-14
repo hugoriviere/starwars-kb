@@ -65,13 +65,16 @@ def dense(q: str, continuity: str, k: int) -> list[int]:
         from app.llm.ollama import OllamaEmbedder
         from app.search.vector_index import COLLECTION, QUERY_PREFIX, client
 
+        qc = client()
+        if not qc.collection_exists(COLLECTION) or not qc.count(COLLECTION).count:
+            return []  # index vectoriel pas encore construit : on évite un embedding inutile
         vec = OllamaEmbedder().embed([QUERY_PREFIX + q])[0]
         flt = (
             Filter(must=[FieldCondition(key="continuity", match=MatchValue(value=continuity))])
             if continuity in ("canon", "legends")
             else None
         )
-        res = client().query_points(COLLECTION, query=vec, query_filter=flt, limit=k, with_payload=False)
+        res = qc.query_points(COLLECTION, query=vec, query_filter=flt, limit=k, with_payload=False)
         return [int(p.id) for p in res.points]
     except Exception:  # Qdrant arrêté, collection absente, Ollama indisponible…
         return []

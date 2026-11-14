@@ -57,6 +57,7 @@ class OllamaLLM:
             input_tokens=data.get("prompt_eval_count", 0),
             output_tokens=data.get("eval_count", 0),
             seconds=gen_s,
+            prompt_seconds=data.get("prompt_eval_duration", 0) / 1e9,
         )
 
     def stream(self, messages, *, system=None, max_tokens=2048) -> Iterator[str]:
