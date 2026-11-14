@@ -1,0 +1,17 @@
+# Données régénérables (dump, base, index)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Divers
+.env
+*.log
+.DS_Store
