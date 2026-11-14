@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from functools import lru_cache
+from typing import Iterator
 from urllib.parse import quote
 
 from app import config
@@ -16,10 +18,15 @@ def _uri() -> str:
     return f"file:{config.DB_PATH.as_posix()}?mode=ro"
 
 
-def db() -> sqlite3.Connection:
+@contextmanager
+def db() -> Iterator[sqlite3.Connection]:
+    """Connexion en lecture seule, fermée en sortie de bloc."""
     con = sqlite3.connect(_uri(), uri=True, check_same_thread=False)
     con.row_factory = sqlite3.Row
-    return con
+    try:
+        yield con
+    finally:
+        con.close()
 
 
 def _continuity_clause(continuity: str, col: str = "continuity") -> tuple[str, list]:
@@ -154,3 +161,82 @@ def search_entities(con: sqlite3.Connection, q: str, continuity: str = "both", l
         [q, q] + params + [limit],
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+# --- Carte -----------------------------------------------------------------
+
+def _jitter(article_id: int, salt: int) -> float:
+    """Position stable (pseudo-aléatoire) dans la case de grille, entre 0.12 et 0.88."""
+    h = (article_id * 2654435761 + salt * 40503) % 1000
+    return 0.12 + 0.76 * h / 1000
+
+
+def map_places(con: sqlite3.Connection, continuity: str = "canon") -> list[dict]:
+    where, params = _continuity_clause(continuity, "a.continuity")
+    rows = con.execute(
+        f"""SELECT a.id, a.name, a.type, a.continuity, a.n_chars, p.grid, p.grid_source,
+                   p.region, p.sector, p.system,
+                   (SELECT count(*) FROM event_places ep WHERE ep.place_id = a.id) AS n_events
+            FROM places p JOIN articles a ON a.id = p.article_id
+            WHERE p.grid IS NOT NULL AND {where}""",
+        params,
+    ).fetchall()
+    out = []
+    for r in rows:
+        col, row = ord(r["grid"][0]) - 64, int(r["grid"].split("-")[1])
+        out.append({
+            "id": r["id"], "name": r["name"], "type": r["type"], "continuity": r["continuity"],
+            "grid": r["grid"], "grid_source": r["grid_source"],
+            "region": r["region"].split("/")[0] if r["region"] else None,
+            "sector": r["sector"].split("/")[0] if r["sector"] else None,
+            "x": col - 1 + _jitter(r["id"], 1), "y": row - 1 + _jitter(r["id"], 2),
+            "weight": r["n_chars"], "n_events": r["n_events"],
+        })
+    return out
+
+
+def map_cells(con: sqlite3.Connection, continuity: str = "canon") -> list[dict]:
+    where, params = _continuity_clause(continuity)
+    return [dict(r) for r in con.execute(f"SELECT * FROM grid_cells WHERE {where}", params)]
+
+
+def map_routes(con: sqlite3.Connection, continuity: str = "canon") -> list[dict]:
+    where, params = _continuity_clause(continuity, "a.continuity")
+    grid = {
+        r[0]: r[1]
+        for r in con.execute("SELECT article_id, grid FROM places WHERE grid IS NOT NULL")
+    }
+    routes = []
+    for a in con.execute(f"SELECT id, name, continuity FROM articles a WHERE type='TradeRoute' AND {where}", params):
+        rel = con.execute(
+            "SELECT field, dst_id FROM relations WHERE src_id=? AND field IN ('endpoints','otherobjects','transitpoints') ORDER BY field, ord",
+            (a["id"],),
+        ).fetchall()
+        ends = [r["dst_id"] for r in rel if r["field"] == "endpoints"]
+        mids = [r["dst_id"] for r in rel if r["field"] in ("otherobjects", "transitpoints")]
+        seq = mids if len(mids) >= 2 else ends
+        if mids and ends and ends[-1] not in mids:
+            seq = mids + [ends[-1]]
+        pts, last = [], None
+        for pid in seq:
+            g = grid.get(pid)
+            if not g or g == last:
+                continue
+            col, row = ord(g[0]) - 64, int(g.split("-")[1])
+            pts.append([col - 0.5, row - 0.5])
+            last = g
+        if len(pts) >= 2:
+            routes.append({"id": a["id"], "name": a["name"], "continuity": a["continuity"], "points": pts})
+    return routes
+
+
+def map_activity(con: sqlite3.Connection, date_from: float, date_to: float, continuity: str = "canon") -> list[dict]:
+    where, params = _continuity_clause(continuity, "e.continuity")
+    return [
+        dict(r)
+        for r in con.execute(
+            f"""SELECT ep.place_id, count(*) AS n FROM event_places ep JOIN events e ON e.id = ep.event_id
+                WHERE {where} AND e.date_end >= ? AND e.date_start <= ? GROUP BY ep.place_id""",
+            params + [date_from, date_to],
+        )
+    ]

@@ -18,6 +18,7 @@ import time
 from collections import Counter
 
 from app import config
+from app.ingest import enrich
 from app.ingest import wikitext as wt
 from app.ingest.dates import parse_date, year_page
 from app.ingest.dump import iter_pages
@@ -351,6 +352,7 @@ def main() -> None:
     create(con)
     stats = pass1(con, args.limit, not args.no_text)
     pass2(con, stats)
+    stats.update(enrich.run(con))
     con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     con.close()
     for p in (db, Path(str(db) + "-wal"), Path(str(db) + "-shm")):

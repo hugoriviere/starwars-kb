@@ -60,6 +60,35 @@ export interface EntityHit {
   matched: string
 }
 
+export interface MapPlace {
+  id: number
+  name: string
+  type: string | null
+  continuity: string
+  grid: string
+  grid_source: string
+  region: string | null
+  sector: string | null
+  x: number
+  y: number
+  weight: number
+  n_events: number
+}
+export interface MapCell {
+  continuity: string
+  grid: string
+  col: number
+  row: number
+  region: string | null
+  n_places: number
+}
+export interface MapRoute {
+  id: number
+  name: string
+  continuity: string
+  points: [number, number][]
+}
+
 async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const qs = new URLSearchParams()
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') qs.set(k, String(v))
@@ -74,6 +103,11 @@ export const api = {
   event: (id: number) => get<EventDetail>(`/events/${id}`),
   article: (id: number) => get<Article>(`/articles/${id}`),
   searchEntities: (q: string, continuity: Continuity) => get<EntityHit[]>('/entities/search', { q, continuity }),
+  mapPlaces: (continuity: Continuity) => get<MapPlace[]>('/map/places', { continuity }),
+  mapCells: (continuity: Continuity) => get<MapCell[]>('/map/cells', { continuity }),
+  mapRoutes: (continuity: Continuity) => get<MapRoute[]>('/map/routes', { continuity }),
+  mapActivity: (from: number, to: number, continuity: Continuity) =>
+    get<{ place_id: number; n: number }[]>('/map/activity', { from, to, continuity }),
 }
 
 /** -19 -> "19 BBY", 4 -> "4 ABY" */

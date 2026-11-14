@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import type { Continuity } from './api'
 import EntityPanel, { type Selection } from './components/EntityPanel'
+import MapView from './components/MapView'
+import AskView from './components/AskView'
+import StoriesView from './components/StoriesView'
 import SearchBox from './components/SearchBox'
 import TimelineView from './components/TimelineView'
 
@@ -59,8 +62,16 @@ function App() {
               onClearFocus={() => setFocus(null)}
               onSelectEvent={(e) => setSelection({ type: 'event', id: e.id })}
             />
+          ) : tab === 'map' ? (
+            <MapView
+              continuity={continuity}
+              selectedId={selection?.type === 'article' ? selection.id : null}
+              onSelect={(id) => setSelection({ type: 'article', id })}
+            />
+          ) : tab === 'ask' ? (
+            <AskView continuity={continuity} onOpenArticle={(id) => setSelection({ type: 'article', id })} />
           ) : (
-            <p className="placeholder">“{TABS.find((t) => t.id === tab)?.label}” — coming soon.</p>
+            <StoriesView continuity={continuity} />
           )}
         </main>
         <EntityPanel
