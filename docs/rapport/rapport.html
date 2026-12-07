@@ -141,8 +141,10 @@ by an LLM judge; <i>faithfulness</i> by the judge, which checks every claim agai
 non-existent source counts as unfaithful). <i>Task success</i> is checked on the final notebook state by code
 (expected entries present, forbidden entries absent, count, and no write without a confirmation in the audit);
 <i>pass^3</i> is the share of tasks that succeed in all 3 trials. Cost is tokens and latency per request, all LLM calls
-included. The judge was calibrated on 20 hand-annotated answers: agreement <span class="todo">…%</span>,
-Cohen’s κ = <span class="todo">…</span>. Rule and judge accuracy agree within 2 points on every level except level 0 (16% against 26%).</p>
+included. The judge was calibrated on 20 hand-annotated verdicts (8 accuracy, 6 faithfulness, 6 behaviour, levels 0 to 3,
+judge verdict hidden while annotating): agreement <b>85%</b>, Cohen’s <b>κ = 0.74</b>. All 6 behaviour labels agree; the 3
+disagreements are the judge being <b>stricter</b> than us (two level-0 answers, one faithfulness verdict), so judge-based
+scores are slightly pessimistic. Rule and judge accuracy agree within 2 points on every level except level 0 (16% against 26%).</p>
 
 <h2><span class="n">5</span>Results</h2>
 <table>
@@ -222,7 +224,7 @@ model reads a card numbered <code>[6]</code> but cites <code>[5]</code>.</li>
 (65 cases, 4 levels, 3 trials) took about 12 hours of computation. The same pipeline would run in minutes on a GPU
 or through an API; we kept everything local and open, as the brief advises.</li>
 <li><b>Measurement.</b> 65 cases and 3 trials leave a margin of a few points; the judge belongs to the same model family as
-the system (hence the calibration on 20 annotations). The question rows of levels 2–3 come from a second run after the fix.</li>
+the system (hence the calibration on 20 annotations, κ = 0.74). The question rows of levels 2–3 come from a second run after the fix.</li>
 <li><b>Data.</b> Infobox noise (failures 2 and 4) is the main source of agent errors; only the Canon is indexed densely.</li>
 <li><b>Next steps.</b> Entity-type rules and alias resolution, a prompt that explains the confirmation mechanism, and
 hybrid search without the reranker as a cheaper level 3.</li>

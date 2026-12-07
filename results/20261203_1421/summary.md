@@ -19,3 +19,5 @@ Model `gemma4:12b` · judge `gemma4:12b` · 65 cases · 3 trials per task
 | 1 · RAG (dense) | 97 % | 90 % / 92 % | 100 % | 100 % | 8 % | 29 % | — | — | 944 | 0.86 | 70.7 |
 | 2 · Agent (tools, dense search) | 97 % | 87 % / 87 % | 66 % | 100 % | 5 % | 71 % | 88 % | 79 % | 6583 | 3.38 | 181.1 |
 | 3 · Agent + advanced RAG (hybrid + rerank) | 100 % | 97 % / 97 % | 83 % | 100 % | 0 % | 71 % | 93 % | 86 % | 7282 | 3.61 | 160.2 |
+
+Judge calibration vs human labels: {'n': 20, 'agreement': 0.85, 'cohen_kappa': 0.737}
