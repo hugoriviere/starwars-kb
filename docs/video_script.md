@@ -25,10 +25,10 @@ Les questions ci-dessous ont toutes réussi pendant l'évaluation (`results/2026
 **À l'écran :** la page d'accueil de l'appli (onglet *Assistant*), puis survol de la barre latérale (choix du niveau 0 à 3, carnet).
 
 **Voix :**
-> Voici Star Wars KB, notre projet du mineur IA générative, parcours Texte. C'est un assistant qui répond aux
+> Voici Star Wars KB, notre projet d' IA générative, parcours Texte. C'est un assistant qui répond aux
 > questions sur l'univers Star Wars en citant ses sources, et qui tient un carnet de relations entre personnages :
 > qui a formé qui, qui est parent de qui. Il est construit en quatre niveaux, du LLM seul jusqu'à un agent avec une
-> recherche avancée, et tout tourne en local sur un portable, sans GPU.
+> recherche avancée, et tout tourne en local sur un portable.
 
 ## 2 · Cas réussi : niveau 0 contre niveau 1 (0:25 – 1:15)
 

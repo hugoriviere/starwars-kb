@@ -51,7 +51,15 @@ backend/.venv/Scripts/pip install -r requirements.txt     # Linux/macOS: backend
 cp .env.example .env                                       # optional: change the model, temperature, threshold…
 ```
 
-Build the data (once):
+Get the data (once). **Fastest: download the prebuilt files** (426 MB zip from the
+[GitHub Release `data-v1`](https://github.com/hugoriviere/starwars-kb/releases/tag/data-v1): knowledge base +
+dense index, derived from Wookieepedia, CC BY-SA 3.0):
+
+```bash
+python scripts/download_data.py      # -> data/processed/kb.sqlite + data/processed/dense/canon/*.npz (checksum verified)
+```
+
+Or rebuild everything from the Wookieepedia dump (~6 h on a laptop CPU):
 
 ```bash
 cd backend
