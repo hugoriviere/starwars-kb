@@ -115,9 +115,15 @@ with tab_chat:
                "and never writes without your confirmation.")
     for m in ss.messages:
         with st.chat_message(m["role"]):
-            st.markdown(m["content"])
-            if m.get("run"):
+            if m.get("error"):
+                st.error(m["content"])
+            elif m.get("run"):
+                with st.container(border=True):   # la réponse générée, bien visible au-dessus des coûts
+                    st.caption("Answer")
+                    st.markdown(m["content"])
                 render_run(m["run"])
+            else:
+                st.markdown(m["content"])
 
     if ss.pending is not None:
         p = ss.pending.pending
@@ -137,10 +143,16 @@ with tab_chat:
     if q:
         history = [{"role": m["role"], "content": m["content"]} for m in ss.messages[-6:] if m["role"] in ("user", "assistant")]
         ss.messages.append({"role": "user", "content": q, "run": None})
-        with st.spinner(f"Level {level} is working… (local model, this can take a minute)"), db() as con:
-            res = levels.run(level, q, llm=get_llm(model), con=con, nb=get_nb(), notebook_id=nb_id,
-                             history=history if level >= 2 else None)
-        finish(res)
+        try:
+            with st.spinner(f"Level {level} is working… (local model, this can take a minute)"), db() as con:
+                res = levels.run(level, q, llm=get_llm(model), con=con, nb=get_nb(), notebook_id=nb_id,
+                                 history=history if level >= 2 else None)
+        except Exception as e:  # Ollama arrêté, délai dépassé… : on l'affiche et on le trace au lieu de planter
+            msg = f"Level {level} failed: {type(e).__name__}: {e}"
+            trace.write({"source": "app", "notebook_id": nb_id, "level": level, "question": q, "status": "error", "error": msg})
+            ss.messages.append({"role": "assistant", "content": msg, "run": None, "error": True})
+        else:
+            finish(res)
         st.rerun()
 
 with tab_eval:
