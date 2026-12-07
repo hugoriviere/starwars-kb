@@ -2,6 +2,8 @@
 
 Generative AI minor project (Text track). Authors: Jade Planterose, Hugo Rivière.
 
+**Deliverables:** report [`docs/rapport/rapport.pdf`](docs/rapport/rapport.pdf) · demo video [`docs/demo_video.mp4`](docs/demo_video.mp4) (3 min 41) · test set [`tests.jsonl`](tests.jsonl) · raw results [`results/`](results) · traces [`traces/`](traces).
+
 The system answers questions about the Star Wars **Canon** with cited sources and helps the user build a
 **relation notebook** (who trained whom, who met whom, family links…), with every write checked by business
 rules and confirmed by the user. Everything runs **locally** (Ollama, SQLite, numpy). **No API key is needed.**
