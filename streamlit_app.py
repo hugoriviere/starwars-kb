@@ -144,9 +144,12 @@ with tab_chat:
         st.rerun()
 
 with tab_eval:
-    runs = sorted((ROOT / "results").glob("*/summary.md"))
+    runs = sorted((ROOT / "results").glob("*/summary.md"), reverse=True)
     if runs:
-        st.caption(f"Latest evaluation: `{runs[-1].parent.name}` — reproduce with `python eval.py`")
-        st.markdown(runs[-1].read_text(encoding="utf-8"))
+        # par défaut : le run complet le plus récent (celui qui contient le niveau 0)
+        complete = [i for i, p in enumerate(runs) if "| 0 ·" in p.read_text(encoding="utf-8")]
+        pick = st.selectbox("Evaluation run", runs, index=complete[0] if complete else 0, format_func=lambda p: p.parent.name)
+        st.caption(f"Run `{pick.parent.name}` — reproduce with `python eval.py`")
+        st.markdown(pick.read_text(encoding="utf-8"))
     else:
         st.info("No evaluation yet: run `python eval.py`.")
