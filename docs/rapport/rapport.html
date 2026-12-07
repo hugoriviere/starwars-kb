@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Star Wars KB: Final Report</title>
+<style>
+  @page { size: A4; margin: 17mm 19mm 16mm 19mm;
+          @bottom-center { content: counter(page); font: 9.5pt Cambria, serif; } }
+  html { font-family: Cambria, "Cambria Math", Georgia, serif; font-size: 10.2pt; line-height: 1.36; color: #111; }
+  body { margin: 0; }
+  p { margin: 0 0 5pt 0; text-align: justify; hyphens: auto; }
+  h1 { font-size: 19pt; font-weight: normal; text-align: center; margin: 0 0 2pt 0; }
+  .sub { text-align: center; font-size: 11.5pt; margin: 0 0 3pt 0; }
+  .meta { text-align: center; font-size: 10pt; margin: 0 0 1pt 0; }
+  h2 { font-size: 13pt; margin: 9pt 0 4pt 0; break-after: avoid; }
+  h2 .n { display: inline-block; width: 1.4em; }
+  code, .mono { font-family: Consolas, monospace; font-size: 8.8pt; }
+  b { font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 2pt 0; font-size: 8.9pt; line-height: 1.25; }
+  th { text-align: left; font-weight: bold; border-top: 1.2pt solid #000; border-bottom: 0.7pt solid #000; padding: 3pt 5pt; }
+  td { padding: 2.4pt 5pt; vertical-align: top; }
+  tr:last-child td { border-bottom: 1.2pt solid #000; }
+  td.r, th.r { text-align: right; }
+  tr.best td { font-weight: bold; }
+  .cap { font-size: 8.9pt; margin: 2pt 0 7pt 0; text-align: justify; }
+  .cap b:first-child { font-weight: bold; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 5pt 0 4pt 0; font-size: 8.7pt; line-height: 1.22; }
+  .box { flex: 1; border: 0.8pt solid #000; padding: 4pt 4pt; text-align: center; }
+  .box b { display: block; font-size: 9.2pt; margin-bottom: 1pt; }
+  .arrow { align-self: center; padding: 0 4pt; font-size: 11pt; }
+  ul { margin: 0 0 5pt 0; padding-left: 14pt; }
+  li { margin: 0 0 2pt 0; text-align: justify; }
+  .todo { background: #fff0a0; }
+  .math { font-family: "Cambria Math", Cambria, serif; font-style: italic; }
+  .twocol { display: flex; gap: 12pt; }
+  .twocol > div { flex: 1; }
+  .refs { font-size: 8.6pt; margin-top: 6pt; text-align: justify; }
+  .nobreak { break-inside: avoid; }
+  table.levels { font-size: 8.4pt; }
+  table.levels td, table.levels th { white-space: nowrap; padding-left: 3.5pt; padding-right: 3.5pt; }
+  .trace { font-family: Consolas, monospace; font-size: 7.9pt; line-height: 1.32; border: 0.8pt solid #000;
+           padding: 4pt 6pt; margin: 5pt 0 2pt 0; break-inside: avoid; white-space: pre; overflow: hidden; }
+  .trace .k { font-weight: bold; }
+  .trace .err { color: #b00020; }
+  .trace .ok { color: #1a6b2a; }
+</style>
+</head>
+<body>
+
+<h1>Star Wars KB: Final Report</h1>
+<p class="sub">A relation investigator for the Star Wars universe that reads, acts and measures itself</p>
+<p class="meta">Generative AI minor, Text track (chapters 4 to 6)</p>
+<p class="meta">Repository: <span class="mono">github.com/hugoriviere/starwars-kb</span></p>
+<p class="meta">Jade Planterose, Hugo Rivière</p>
+
+<h2><span class="n">1</span>Use case and system</h2>
+<p>Star Wars fans ask factual questions (<i>“Who trained Barriss Offee?”</i>) and keep track of who trained,
+fought or is related to whom. General chatbots answer such questions fluently but invent obscure facts and
+cannot keep a structured record. Star Wars KB answers questions about the <b>Canon</b> with numbered citations,
+abstains when the knowledge base does not contain the answer, and maintains a <b>relation notebook</b>
+(master/apprentice, parent, sibling, partner, met, fought). Every write to the notebook is checked by business
+rules written in code and <b>confirmed by the user</b>. Four levels share one interface (Streamlit) and one
+evaluation script (<code>python eval.py</code>). Everything runs <b>locally</b> on a laptop without an NVIDIA
+GPU (Snapdragon X Elite, 32 GB shared RAM): Ollama serves the models, SQLite and numpy store the data. No API
+key is needed.</p>
+
+<div class="flow">
+  <div class="box"><b>Wookieepedia dump</b>2 GB XML, CC BY-SA</div><div class="arrow">→</div>
+  <div class="box"><b>Knowledge base</b>132 k Canon passages, entities, infobox relations, dates</div><div class="arrow">→</div>
+  <div class="box"><b>Retrieval</b>dense (numpy) · BM25 (FTS5) · RRF · cross-encoder</div><div class="arrow">→</div>
+  <div class="box"><b>Levels 0 to 3</b>LLM · RAG · agent · agent + hybrid</div><div class="arrow">→</div>
+  <div class="box"><b>Agent loop</b>8 tools, rules, confirmation</div><div class="arrow">→</div>
+  <div class="box"><b>Outputs</b>notebook + audit (SQLite), JSONL traces, UI</div>
+</div>
+<p class="cap"><b>Figure 1.</b> Architecture. The agent loop, the business rules, the BM25/RRF fusion and the
+evaluation are written without any framework.</p>
+
+<h2><span class="n">2</span>Data and choices justified by measurements</h2>
+<p><b>Corpus.</b> The Wookieepedia dump is parsed into 66,307 Canon articles. Infobox fields give typed relations
+(masters, apprentices, parents…) and lifespans; dates are normalised from BBY/ABY to signed years so that rules
+can compare them. Articles are cut into passages of at most 1,800 characters (about 400 tokens) on
+<b>paragraph boundaries</b>, with sentence splits only for very long paragraphs: a passage stays inside one
+section and keeps its title, so a citation points to a readable unit (mean length 650 characters).
+Legends is parsed but not indexed densely: embedding it would have taken another 10 hours.</p>
+<p><b>Embeddings.</b> <code>nomic-embed-text</code> (768 dimensions, task prefixes <i>search_query</i> /
+<i>search_document</i>) served by Ollama. On our ARM CPU it embeds <b>6 passages/s</b>, against 2.6/s for the
+same family through ONNX Runtime in emulated x64 Python, so the Canon index took 6 h instead of 14 h. With
+132 k vectors an exact cosine search in numpy (float16 shards) is fast enough and avoids running a vector database
+server (Qdrant, used in an early prototype) next to the LLM in 32 GB of RAM.</p>
+<p><b>LLM.</b> <code>gemma4:12b</code> (Q4) for every level and for the judge. In a benchmark of agent tasks on the
+dev questions, <code>qwen3:4b</code> did not call tools and <code>qwen3:8b</code> invented dates; Gemma called
+tools reliably. Giving Ollama all 12 cores (<code>num_thread</code>) <b>doubled</b> prompt reading speed
+(18 → 35 tokens/s). Temperature is 0.6 so that pass^3 measures regularity; the judge uses 0.</p>
+<p><b>Abstention threshold (level 1).</b> Below a top-1 cosine similarity of 0.73 the system abstains without
+calling the LLM. The threshold was calibrated on the dev set (<code>eval/questions.json</code>, never on the test
+set) under the constraint of at most 5% false abstentions: it gives 4.5% false abstentions but stops only 25%
+of the absent questions. Similarity alone does not separate “absent” from “present” in this corpus (every
+Star Wars question finds close Star Wars passages), so most of the abstention comes from the prompt, which
+the test set confirms (100% abstention).</p>
+
+<h2><span class="n">3</span>The four levels</h2>
+<ul>
+<li><b>Level 0, LLM alone.</b> A careful prompt asking to answer about Star Wars only and to say so when unsure.</li>
+<li><b>Level 1, RAG.</b> Dense top-5 passages, an answer in which every claim cites <code>[n]</code>, and the two-stage abstention above.</li>
+<li><b>Level 2, tool agent.</b> A hand-written ReAct loop, <b>bounded</b> to 8 LLM calls and 40 k tokens (the last call is
+made without tools so that the model must answer). Eight tools described by JSON schemas, classified by effect:
+<i>read</i> (<code>find_entity</code>, <code>get_entity</code>, <code>get_relations</code>, <code>find_path</code> (BFS, ≤ 4 hops),
+<code>search_passages</code>, <code>list_notebook</code>) and <i>write</i> (<code>add_relation</code>,
+<code>remove_relation</code>). Tool errors (bad argument, unknown id, rule violation) are returned to the model,
+never raised. Rules are checked in code before the confirmation and again before the write: entities exist,
+no self-relation, both alive at the given date, lifespans overlap, a parent is born before the child, the cited
+passage exists and names both entities, no duplicate. A valid write pauses the run
+(<code>awaiting_confirmation</code>); nothing is written until the user confirms, and every write goes to an audit table.</li>
+<li><b>Level 3, extension: advanced RAG.</b> The agent’s <code>search_passages</code> becomes hybrid: BM25 (SQLite FTS5)
+and dense results fused by reciprocal rank fusion (k = 60), then the 30 best candidates are re-ranked by a
+cross-encoder (<code>ms-marco-MiniLM-L6-v2</code>, ONNX). Motivation: Star Wars questions hinge on rare proper nouns, which BM25 matches
+exactly, while dense search handles paraphrase.</li>
+</ul>
+
+<div class="trace"><span class="k">task01 · level 3 · trial 1</span>   “Record in my notebook that Kanan Jarrus was the master of Ezra Bridger.”
+<span class="k">LLM 1</span>  find_entity("Kanan Jarrus") → 442415, Character, 33–1 BBY  [1]   find_entity("Ezra Bridger") → 442353  [2]
+<span class="k">LLM 2</span>  search_passages("Kanan Jarrus is the master of Ezra Bridger") → 5 passages [3]–[7]
+<span class="k">LLM 3</span>  add_relation(master_of, 442415 → 442353, at_date="10 ABY", source=#197279)
+      <span class="err">→ error: rule violated: Kanan Jarrus was already dead in 10 ABY (died 1 BBY)</span>
+<span class="k">LLM 4</span>  add_relation(…, at_date="0 BBY")  <span class="err">→ error: rule violated: already dead in 0 ABY</span>
+<span class="k">LLM 5</span>  add_relation(…, at_date="5 BBY")  → rules OK → <span class="k">awaiting_confirmation</span>
+<span class="k">USER</span>   “Add to notebook: Kanan Jarrus —master_of→ Ezra Bridger (in 5 BBY), source passage #197279”  <span class="ok">→ confirmed</span>
+<span class="k">LLM 6</span>  “I have recorded that Kanan Jarrus was the master of Ezra Bridger in your notebook.”
+      6 LLM calls · 16,404 input + 349 output tokens · 624 s on CPU · final notebook state checked by code: success</div>
+<p class="cap"><b>Figure 2.</b> Trace of a task (abridged from <code>traces/eval_20261203_1421_level3.jsonl</code>). The date rule
+rejects two writes; the error goes back to the model, which corrects the date; the write waits for the user, then entry 51 is written and audited.</p>
+
+<h2><span class="n">4</span>Evaluation protocol</h2>
+<p><b>Test set</b> (<code>tests.jsonl</code>, 65 cases; prompts and threshold are tuned on a separate dev set): 38 questions answered in the
+documents (easy / medium / obscure), 6 absent, 4 ambiguous, 3 off-topic, and 14 notebook tasks (add, remove,
+several writes, rule violation, user declines, duplicate), run 3 times each at levels 2 and 3. Confirmations are
+answered automatically by the case.</p>
+<p><b>Metrics.</b> A passage is <i>relevant</i> if it matches the case’s evidence regex and comes from a gold article or
+names the subject; Recall@k and MRR@10 follow. <i>Accuracy</i> is measured by a rule (expected answer present) and
+by an LLM judge; <i>faithfulness</i> by the judge, which checks every claim against the cited sources (a citation of a
+non-existent source counts as unfaithful). <i>Task success</i> is checked on the final notebook state by code
+(expected entries present, forbidden entries absent, count, and no write without a confirmation in the audit);
+<i>pass^3</i> is the share of tasks that succeed in all 3 trials. Cost is tokens and latency per request, all LLM calls
+included. The judge was calibrated on 20 hand-annotated answers: agreement <span class="todo">…%</span>,
+Cohen’s κ = <span class="todo">…</span>. Rule and judge accuracy agree within 2 points on every level except level 0 (16% against 26%).</p>
+
+<h2><span class="n">5</span>Results</h2>
+<table>
+<tr><th>Retriever (38 in-docs questions)</th><th class="r">Recall@1</th><th class="r">Recall@3</th><th class="r">Recall@5</th><th class="r">MRR@10</th><th class="r">s / query</th></tr>
+<tr><td>Dense (levels 1, 2)</td><td class="r">82%</td><td class="r">95%</td><td class="r">97%</td><td class="r">0.884</td><td class="r">2.67</td></tr>
+<tr><td>BM25</td><td class="r">63%</td><td class="r">82%</td><td class="r">84%</td><td class="r">0.739</td><td class="r">0.36</td></tr>
+<tr><td>Hybrid (RRF)</td><td class="r"><b>84%</b></td><td class="r">95%</td><td class="r">97%</td><td class="r"><b>0.900</b></td><td class="r">2.98</td></tr>
+<tr class="best"><td>Hybrid + rerank (level 3)</td><td class="r">79%</td><td class="r">97%</td><td class="r">100%</td><td class="r">0.887</td><td class="r">3.58</td></tr>
+</table>
+<p class="cap"><b>Table 1.</b> Retrieval ablation. Fusion improves the top of the list; the cross-encoder brings the last
+missing question into the top 5 (<b>Recall@5 100%</b>) for 0.6 s per query, but lowers Recall@1.</p>
+
+<table class="levels">
+<tr><th>Level</th><th class="r">Acc. rule / judge</th><th class="r">Faithful.</th><th class="r">Abstention</th><th class="r">False abst.</th><th class="r">Clarify / refuse</th><th class="r">Tasks</th><th class="r">pass^3</th><th class="r">Tokens / req.</th><th class="r">LLM calls</th><th class="r">Latency</th></tr>
+<tr><td>0 · LLM alone</td><td class="r">16% / 26%</td><td class="r">–</td><td class="r">67%</td><td class="r">24%</td><td class="r">86%</td><td class="r">–</td><td class="r">–</td><td class="r">201</td><td class="r">1</td><td class="r">12 s</td></tr>
+<tr><td>1 · RAG (dense)</td><td class="r">90% / 92%</td><td class="r">100%</td><td class="r">100%</td><td class="r">8%</td><td class="r">29%</td><td class="r">–</td><td class="r">–</td><td class="r">944</td><td class="r">0.86</td><td class="r">71 s</td></tr>
+<tr><td>2 · Agent</td><td class="r">95% / 95%</td><td class="r">84%</td><td class="r">100%</td><td class="r">3%</td><td class="r">86%</td><td class="r">88%</td><td class="r">79%</td><td class="r">6,583</td><td class="r">3.38</td><td class="r">181 s</td></tr>
+<tr class="best"><td>3 · Agent + hybrid</td><td class="r">97% / 97%</td><td class="r">79%</td><td class="r">100%</td><td class="r">0%</td><td class="r">71%</td><td class="r">93%</td><td class="r">86%</td><td class="r">7,282</td><td class="r">3.61</td><td class="r">160 s</td></tr>
+</table>
+<p class="cap"><b>Table 2.</b> Levels 0 to 3 on the same 65 cases (51 questions; 14 tasks × 3 trials at levels 2–3). Question
+metrics of levels 2–3 come from the run made after the citation fix (failure 1); tasks, tokens and latency come
+from the complete run (<code>results/20261203_1421</code>, same machine). Latency is the mean per request on CPU.</p>
+
+<p><b>What each level brings and costs.</b> <b>Level 0</b> knows the famous facts (50% on easy questions) but none of the
+obscure ones (0%), and abstains wrongly on 24% of answerable questions. <b>Level 1</b> is the big jump: accuracy
+16% → 90% and every claim supported, for 4.7× the tokens. Its weak point is behaviour: with retrieved passages in
+front of it, it answers ambiguous questions instead of asking (29%). <b>Level 2</b> is the only level that can
+<b>act</b>: 88% of tasks succeed, and <b>no write ever happened without a confirmation</b> (checked on all 84 task
+runs). It also recovers clarification (86%), probably because <code>find_entity</code> flags several matching
+entities as ambiguous. The price is 7× the tokens of level 1 and about 3 minutes per request on our CPU. <b>Level 3</b> answers what
+the brief asks of the extension: Recall@5 97% → 100%, accuracy 95% → 97%, false abstentions 3% → 0%, task success
+88% → 93% and pass^3 79% → 86%, for 10% more tokens and no extra latency in practice (160 s against 181 s, within the variance of CPU timings). With 38 questions one case is worth 2.6 points, so the
+gains on questions are small; the gains on tasks and regularity are the clearest. Hybrid fusion without the reranker
+has the best MRR (Table 1): it would be the cheaper choice for a faster deployment.</p>
+
+<h2><span class="n">6</span>Analysis of five failures</h2>
+<p>Each failure was traced in the JSONL traces (every step, tool, arguments, result, tokens and duration).</p>
+<ol style="margin:0 0 5pt 0; padding-left:15pt;">
+<li><b>Unsupported claims at level 2 (faithfulness 66%), fixed.</b> In the complete run the agent stated facts it had read in
+<code>find_entity</code> summaries, which were not numbered sources, so the judge found them unsupported and some
+citations pointed to sources that did not exist. Cause in the code: only <code>get_entity</code> cited its card, and
+only its summary. Fix: every entity card the model reads becomes a citable source containing exactly the fields
+shown, and a non-existent <code>[n]</code> now counts as unfaithful. After the fix, level 2 faithfulness rose from
+<b>66% to 84%</b> and accuracy from 87% to 95% (Table 3).</li>
+<li><b>A lightsaber recorded as an apprentice</b> (task12, 3 of 6 trials). Asked to add “Kanan Jarrus master of Ezra
+Bridger”, which is already in the notebook, the agent finds Ezra Bridger (id 442353) but calls <code>add_relation</code>
+with id 465857, copied from the wrong line of the candidate list: <i>Kanan Jarrus’ lightsaber</i>. Since the target
+differs, the duplicate rule does not fire, and no rule checks the entity type. The (automatic) user confirmed, as a
+hurried user would. Fix: a rule restricting <code>master_of</code> and family relations to characters, and the target’s
+name and type shown in the confirmation.</li>
+<li><b>Asking in prose instead of calling the tool</b> (task06, level 2, 2 of 3 trials). For “Remove every entry about
+Sabine Wren”, the agent lists the two entries and asks <i>“Would you like me to remove both?”</i> as text, so the run ends
+with nothing removed. The confirmation is a mechanism of the loop, but the model does not know it. Fix: tell it in
+the system prompt that write tools trigger the user’s confirmation themselves.</li>
+<li><b>Alias taken as a name</b> (qa34, levels 2 and 3). <i>“Which former apprentice of Cere Junda became the Second
+Sister?”</i> gets <i>“…the Second Sister [1]”</i>. The trace shows why: the card of Cere Junda lists
+<i>apprentices: Second Sister, Cal Kestis…</i>, because the infobox links to the title of the Inquisitor, not to
+Trilla Suduri. The agent trusts the card and never calls <code>search_passages</code>, whereas level 1, reading
+passages, answers “Trilla Suduri” correctly. Fix: resolve redirects and aliases to the canonical entity name.</li>
+<li><b>Answering an ambiguous question</b> (amb03, level 3). For <i>“Tell me about Solo.”</i> the agent lists the
+possible Solos instead of asking which one, and calls Leia Han’s “daughter” while citing Leia’s page: a claim
+not supported by its source. The same case succeeded in the other runs, a sign of sampling variance at
+temperature 0.6. In the same way, faithfulness drops from 83% to 79% at level 3 after the fix: in two answers the
+model reads a card numbered <code>[6]</code> but cites <code>[5]</code>.</li>
+</ol>
+
+<table style="width:72%; margin-left:auto; margin-right:auto;">
+<tr><th>Questions (51 cases)</th><th class="r">Accuracy, before → after</th><th class="r">Faithfulness, before → after</th></tr>
+<tr><td>Level 2 · Agent</td><td class="r">87% → 95%</td><td class="r">66% → <b>84%</b></td></tr>
+<tr><td>Level 3 · Agent + hybrid</td><td class="r">97% → 97%</td><td class="r">83% → 79%</td></tr>
+</table>
+<p class="cap"><b>Table 3.</b> Effect of the citation fix (failure 1), same questions and model.</p>
+
+<h2><span class="n">7</span>Limits and cost</h2>
+<ul>
+<li><b>Cost.</b> On a laptop CPU an agent request takes about 3 minutes and 6–7 k tokens; the complete evaluation
+(65 cases, 4 levels, 3 trials) took about 12 hours of computation. The same pipeline would run in minutes on a GPU
+or through an API; we kept everything local and open, as the brief advises.</li>
+<li><b>Measurement.</b> 65 cases and 3 trials leave a margin of a few points; the judge belongs to the same model family as
+the system (hence the calibration on 20 annotations). The question rows of levels 2–3 come from a second run after the fix.</li>
+<li><b>Data.</b> Infobox noise (failures 2 and 4) is the main source of agent errors; only the Canon is indexed densely.</li>
+<li><b>Next steps.</b> Entity-type rules and alias resolution, a prompt that explains the confirmation mechanism, and
+hybrid search without the reranker as a cheaper level 3.</li>
+</ul>
+
+<p class="refs">Data: Wookieepedia (starwars.fandom.com), CC BY-SA. Models: Gemma 4 12B, nomic-embed-text v1.5,
+cross-encoder/ms-marco-MiniLM-L6-v2. Star Wars is a trademark of Lucasfilm; educational use.</p>
+
+</body>
+</html>

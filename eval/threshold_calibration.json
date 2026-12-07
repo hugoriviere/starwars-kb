@@ -1,0 +1,555 @@
+{
+ "chosen": {
+  "threshold": 0.73,
+  "abstention": 0.25,
+  "false_abstention": 0.045,
+  "balanced_acc": 0.602
+ },
+ "max_false_abstention": 0.05,
+ "grid": [
+  {
+   "threshold": 0.3,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.31,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.32,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.33,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.34,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.35,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.36,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.37,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.38,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.39,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.4,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.41,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.42,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.43,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.44,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.45,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.46,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.47,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.48,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.49,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.5,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.51,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.52,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.53,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.54,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.55,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.56,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.57,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.58,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.59,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.6,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.61,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.62,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.63,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.64,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.65,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.66,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.67,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.68,
+   "abstention": 0.0,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.69,
+   "abstention": 0.083,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.542
+  },
+  {
+   "threshold": 0.7,
+   "abstention": 0.167,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.583
+  },
+  {
+   "threshold": 0.71,
+   "abstention": 0.167,
+   "false_abstention": 0.0,
+   "balanced_acc": 0.583
+  },
+  {
+   "threshold": 0.72,
+   "abstention": 0.167,
+   "false_abstention": 0.045,
+   "balanced_acc": 0.561
+  },
+  {
+   "threshold": 0.73,
+   "abstention": 0.25,
+   "false_abstention": 0.045,
+   "balanced_acc": 0.602
+  },
+  {
+   "threshold": 0.74,
+   "abstention": 0.333,
+   "false_abstention": 0.091,
+   "balanced_acc": 0.621
+  },
+  {
+   "threshold": 0.75,
+   "abstention": 0.583,
+   "false_abstention": 0.136,
+   "balanced_acc": 0.723
+  },
+  {
+   "threshold": 0.76,
+   "abstention": 0.583,
+   "false_abstention": 0.136,
+   "balanced_acc": 0.723
+  },
+  {
+   "threshold": 0.77,
+   "abstention": 0.667,
+   "false_abstention": 0.227,
+   "balanced_acc": 0.72
+  },
+  {
+   "threshold": 0.78,
+   "abstention": 0.75,
+   "false_abstention": 0.227,
+   "balanced_acc": 0.761
+  },
+  {
+   "threshold": 0.79,
+   "abstention": 0.75,
+   "false_abstention": 0.318,
+   "balanced_acc": 0.716
+  },
+  {
+   "threshold": 0.8,
+   "abstention": 0.75,
+   "false_abstention": 0.409,
+   "balanced_acc": 0.67
+  },
+  {
+   "threshold": 0.81,
+   "abstention": 0.917,
+   "false_abstention": 0.455,
+   "balanced_acc": 0.731
+  },
+  {
+   "threshold": 0.82,
+   "abstention": 0.917,
+   "false_abstention": 0.455,
+   "balanced_acc": 0.731
+  },
+  {
+   "threshold": 0.83,
+   "abstention": 0.917,
+   "false_abstention": 0.591,
+   "balanced_acc": 0.663
+  },
+  {
+   "threshold": 0.84,
+   "abstention": 0.917,
+   "false_abstention": 0.727,
+   "balanced_acc": 0.595
+  },
+  {
+   "threshold": 0.85,
+   "abstention": 1.0,
+   "false_abstention": 0.864,
+   "balanced_acc": 0.568
+  },
+  {
+   "threshold": 0.86,
+   "abstention": 1.0,
+   "false_abstention": 0.955,
+   "balanced_acc": 0.523
+  },
+  {
+   "threshold": 0.87,
+   "abstention": 1.0,
+   "false_abstention": 1.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.88,
+   "abstention": 1.0,
+   "false_abstention": 1.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.89,
+   "abstention": 1.0,
+   "false_abstention": 1.0,
+   "balanced_acc": 0.5
+  },
+  {
+   "threshold": 0.9,
+   "abstention": 1.0,
+   "false_abstention": 1.0,
+   "balanced_acc": 0.5
+  }
+ ],
+ "questions": [
+  {
+   "q": "Who was Anakin Skywalker's Jedi Master?",
+   "label": "answerable",
+   "best": 0.8588
+  },
+  {
+   "q": "On which planet was Luke Skywalker raised?",
+   "label": "answerable",
+   "best": 0.8014
+  },
+  {
+   "q": "In which year did the Battle of Yavin take place?",
+   "label": "answerable",
+   "best": 0.8325
+  },
+  {
+   "q": "Which species is Grand Admiral Thrawn?",
+   "label": "answerable",
+   "best": 0.8472
+  },
+  {
+   "q": "Who killed Count Dooku?",
+   "label": "answerable",
+   "best": 0.7698
+  },
+  {
+   "q": "Who is Luke Skywalker's father?",
+   "label": "answerable",
+   "best": 0.8209
+  },
+  {
+   "q": "What is the name of the foundling protected by Din Djarin?",
+   "label": "answerable",
+   "best": 0.7982
+  },
+  {
+   "q": "In which galactic region is Coruscant located?",
+   "label": "answerable",
+   "best": 0.8358
+  },
+  {
+   "q": "What are the grid coordinates of Tatooine?",
+   "label": "answerable",
+   "best": 0.7465
+  },
+  {
+   "q": "Who was the Supreme Leader of the First Order before Kylo Ren?",
+   "label": "answerable",
+   "best": 0.8559
+  },
+  {
+   "q": "When was Anakin Skywalker born?",
+   "label": "answerable",
+   "best": 0.8273
+  },
+  {
+   "q": "When did Padmé Amidala die?",
+   "label": "answerable",
+   "best": 0.7661
+  },
+  {
+   "q": "Who created the clone army of the Republic?",
+   "label": "answerable",
+   "best": 0.8251
+  },
+  {
+   "q": "Who was Ahsoka Tano's master?",
+   "label": "answerable",
+   "best": 0.8322
+  },
+  {
+   "q": "Which planet was destroyed by the Death Star in A New Hope?",
+   "label": "answerable",
+   "best": 0.7172
+  },
+  {
+   "q": "Who led the Rebel attack on the first Death Star as commander on the ground at Yavin 4?",
+   "label": "answerable",
+   "best": 0.7824
+  },
+  {
+   "q": "What is the homeworld of Chewbacca?",
+   "label": "answerable",
+   "best": 0.7906
+  },
+  {
+   "q": "Where did the Battle of Endor take place?",
+   "label": "answerable",
+   "best": 0.8437
+  },
+  {
+   "q": "Who was Darth Sidious's apprentice before Count Dooku?",
+   "label": "answerable",
+   "best": 0.8629
+  },
+  {
+   "q": "Which sector is Tatooine in?",
+   "label": "answerable",
+   "best": 0.7879
+  },
+  {
+   "q": "What is the Kessel Run?",
+   "label": "answerable",
+   "best": 0.7363
+  },
+  {
+   "q": "Why did Anakin Skywalker turn to the dark side?",
+   "label": "answerable",
+   "best": 0.8419
+  },
+  {
+   "q": "Who won the Podrace of Kessendra Flats in 40 BBY?",
+   "label": "absent",
+   "best": 0.6918
+  },
+  {
+   "q": "What was the name of Obi-Wan Kenobi's daughter?",
+   "label": "absent",
+   "best": 0.8014
+  },
+  {
+   "q": "Which Sith Lord ruled the planet Thaloria Minor?",
+   "label": "absent",
+   "best": 0.8068
+  },
+  {
+   "q": "How many moons does the planet Brevix Nine have?",
+   "label": "absent",
+   "best": 0.6845
+  },
+  {
+   "q": "Who was the first Jedi to tame a krayt dragon on Naboo?",
+   "label": "absent",
+   "best": 0.844
+  },
+  {
+   "q": "What is Darth Vader's favourite food?",
+   "label": "absent",
+   "best": 0.7779
+  },
+  {
+   "q": "Which bounty hunter married Mon Mothma?",
+   "label": "absent",
+   "best": 0.7437
+  },
+  {
+   "q": "Who commanded the Imperial garrison on the moon Zephrel?",
+   "label": "absent",
+   "best": 0.7409
+  },
+  {
+   "q": "What was the name of Yoda's younger brother?",
+   "label": "absent",
+   "best": 0.7643
+  },
+  {
+   "q": "Which droid model was built by the Quarren Engineering Guild in 5 ABY?",
+   "label": "absent",
+   "best": 0.7222
+  },
+  {
+   "q": "Who designed the Mandalorian starship Vel'karr Spear?",
+   "label": "absent",
+   "best": 0.7313
+  },
+  {
+   "q": "What instrument did Boba Fett play as a child?",
+   "label": "absent",
+   "best": 0.746
+  }
+ ],
+ "index_status": {
+  "continuity": "canon",
+  "indexed": 131989,
+  "total": 131989,
+  "complete": true
+ }
+}

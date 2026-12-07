@@ -1,5 +1,5 @@
-"""Recherche hybride : mots-clés (BM25 / SQLite FTS5) + sens (embeddings / Qdrant),
-fusionnés par Reciprocal Rank Fusion. Fonctionne en mode BM25 seul si Qdrant
+"""Recherche hybride : mots-clés (BM25 / SQLite FTS5) + sens (embeddings, index numpy local),
+fusionnés par Reciprocal Rank Fusion. Fonctionne en mode BM25 seul si l'index dense
 ou le modèle d'embedding ne sont pas disponibles."""
 from __future__ import annotations
 
@@ -59,24 +59,12 @@ def bm25(con: sqlite3.Connection, q: str, continuity: str, k: int) -> list[int]:
 
 
 def dense(q: str, continuity: str, k: int) -> list[int]:
+    """k plus proches passages dans l'index numpy local (vide si pas encore construit)."""
     try:
-        from qdrant_client.models import FieldCondition, Filter, MatchValue
+        from app.search import dense_index
 
-        from app.llm.ollama import OllamaEmbedder
-        from app.search.vector_index import COLLECTION, QUERY_PREFIX, client
-
-        qc = client()
-        if not qc.collection_exists(COLLECTION) or not qc.count(COLLECTION).count:
-            return []  # index vectoriel pas encore construit : on évite un embedding inutile
-        vec = OllamaEmbedder().embed([QUERY_PREFIX + q])[0]
-        flt = (
-            Filter(must=[FieldCondition(key="continuity", match=MatchValue(value=continuity))])
-            if continuity in ("canon", "legends")
-            else None
-        )
-        res = qc.query_points(COLLECTION, query=vec, query_filter=flt, limit=k, with_payload=False)
-        return [int(p.id) for p in res.points]
-    except Exception:  # Qdrant arrêté, collection absente, Ollama indisponible…
+        return [pid for pid, _ in dense_index.search(q, continuity, k)]
+    except Exception:  # Ollama indisponible…
         return []
 
 

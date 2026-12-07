@@ -41,7 +41,7 @@ def main() -> None:
                 ans = r.text.lower()
                 row.update(
                     answer_ok=any(e in ans for e in c["expect"]),
-                    cited=bool(re.search(r"\[\d+\]", r.text)),
+                    cited=bool(re.search(r"\[\d+(?:\s*,\s*\d+)*\]", r.text)),
                     answer=r.text.strip()[:300],
                 )
             row["seconds"] = round(time.perf_counter() - t0, 1)

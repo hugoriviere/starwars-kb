@@ -1,0 +1,7 @@
+# Dépendances de tout le projet (app Streamlit, évaluation, ingestion, API)
+-r backend/requirements.txt
+numpy>=2.0
+onnxruntime>=1.20        # reranker cross-encoder (niveau 3)
+tokenizers>=0.20
+huggingface_hub>=0.30    # téléchargement du reranker (une fois, ~90 Mo)
+streamlit>=1.40

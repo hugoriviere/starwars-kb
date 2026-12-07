@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "stamp": "20261203_1421",
+  "model": "gemma4:12b",
+  "judge": "gemma4:12b",
+  "n_cases": 65,
+  "trials": 3,
+  "temperature": 0.6,
+  "abstain_threshold": 0.73,
+  "judge_calibration": null,
+  "judge_tokens": 0
+ },
+ "levels": [
+  {
+   "level": 0,
+   "name": "LLM only",
+   "n_runs": 51,
+   "context_hit": null,
+   "accuracy": 0.158,
+   "accuracy_judge": 0.263,
+   "citation_rate": null,
+   "faithfulness": null,
+   "abstention": 0.667,
+   "false_abstention": 0.237,
+   "clarify_refuse": 0.857,
+   "accuracy_by_difficulty": {
+    "easy": 0.5,
+    "medium": 0.095,
+    "obscure": 0.0
+   },
+   "tokens_per_request": 201,
+   "tokens_median": 202,
+   "llm_calls_per_request": 1,
+   "latency_s": 12.4,
+   "latency_median_s": 12.4,
+   "stopped_by_bound": 0
+  },
+  {
+   "level": 1,
+   "name": "RAG (dense)",
+   "n_runs": 51,
+   "recall@5": 0.974,
+   "mrr@10": 0.884,
+   "context_hit": 0.974,
+   "accuracy": 0.895,
+   "accuracy_judge": 0.921,
+   "citation_rate": 0.921,
+   "faithfulness": 1.0,
+   "abstention": 1.0,
+   "false_abstention": 0.079,
+   "clarify_refuse": 0.286,
+   "accuracy_by_difficulty": {
+    "easy": 0.75,
+    "medium": 0.952,
+    "obscure": 0.889
+   },
+   "tokens_per_request": 944,
+   "tokens_median": 1108,
+   "llm_calls_per_request": 0.86,
+   "latency_s": 70.7,
+   "latency_median_s": 68.0,
+   "stopped_by_bound": 0
+  },
+  {
+   "level": 2,
+   "name": "Agent (tools, dense search)",
+   "n_runs": 93,
+   "recall@5": 0.974,
+   "mrr@10": 0.884,
+   "context_hit": 0.778,
+   "accuracy": 0.868,
+   "accuracy_judge": 0.868,
+   "citation_rate": 0.921,
+   "faithfulness": 0.656,
+   "abstention": 1.0,
+   "false_abstention": 0.053,
+   "clarify_refuse": 0.714,
+   "accuracy_by_difficulty": {
+    "easy": 0.875,
+    "medium": 0.857,
+    "obscure": 0.889
+   },
+   "task_success": 0.881,
+   "pass^3": 0.786,
+   "unconfirmed_writes": 0,
+   "tokens_per_request": 6583,
+   "tokens_median": 5260,
+   "llm_calls_per_request": 3.38,
+   "latency_s": 181.1,
+   "latency_median_s": 157.4,
+   "stopped_by_bound": 1
+  },
+  {
+   "level": 3,
+   "name": "Agent + advanced RAG (hybrid + rerank)",
+   "n_runs": 93,
+   "recall@5": 1.0,
+   "mrr@10": 0.887,
+   "context_hit": 1.0,
+   "accuracy": 0.974,
+   "accuracy_judge": 0.974,
+   "citation_rate": 1.0,
+   "faithfulness": 0.829,
+   "abstention": 1.0,
+   "false_abstention": 0.0,
+   "clarify_refuse": 0.714,
+   "accuracy_by_difficulty": {
+    "easy": 1.0,
+    "medium": 0.952,
+    "obscure": 1.0
+   },
+   "task_success": 0.929,
+   "pass^3": 0.857,
+   "unconfirmed_writes": 0,
+   "tokens_per_request": 7282,
+   "tokens_median": 5347,
+   "llm_calls_per_request": 3.61,
+   "latency_s": 160.2,
+   "latency_median_s": 141.8,
+   "stopped_by_bound": 2
+  }
+ ]
+}
